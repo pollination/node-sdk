@@ -36,8 +36,6 @@ models/apitoken-create.ts
 models/apitoken-list.ts
 models/apitoken-private.ts
 models/apitoken.ts
-models/app-server-rest-billing-dto-pay-link.ts
-models/app-server-rest-subscriptions-dto-pay-link.ts
 models/application-access-policy-list.ts
 models/application-access-policy.ts
 models/application-create.ts
@@ -72,6 +70,7 @@ models/card-type.ts
 models/cloud-job-list.ts
 models/cloud-job.ts
 models/country-choice.ts
+models/cpu-limit.ts
 models/created-content.ts
 models/dag.ts
 models/dagarray-input-alias-inner.ts
@@ -226,6 +225,7 @@ models/paddle-billing-transaction-item.ts
 models/paddle-billing-transaction-line-item.ts
 models/paddle-billing-transaction-product.ts
 models/paused-reason.ts
+models/pay-link.ts
 models/payment-method-details.ts
 models/payment-method-enum.ts
 models/payment-method.ts
