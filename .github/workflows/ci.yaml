@@ -20,9 +20,9 @@ jobs:
       contents: read
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Set up NodeJS
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: "24.x"
           registry-url: "https://registry.npmjs.org"
@@ -35,6 +35,12 @@ jobs:
       - name: Publish Package
         if: github.event_name == 'push'
         run: |
+          PKG_NAME=$(node -p "require('./package.json').name")
+          PKG_VER=$(node -p "require('./package.json').version")
+          if npm view "${PKG_NAME}@${PKG_VER}" version >/dev/null 2>&1; then
+            echo "${PKG_NAME}@${PKG_VER} is already published on npm; skipping publish."
+            exit 0
+          fi
           pat=".*beta.*"
           if [[ $GITHUB_REF =~ $pat ]];
             then
@@ -50,21 +56,19 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Set up NodeJS
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: "24.x"
       - name: Upgrade npm
         run: npm install -g npm@latest
       - name: Install dependencies
         run: npm install
-      - name: Install typescript globally
-        run: npm install -g typescript
       - name: Install typedoc
-        run: npm i -g typedoc
+        run: npm install --no-save typedoc
       - name: Build Docs
-        run: typedoc index.ts
+        run: npx typedoc index.ts
       - name: Deploy
         uses: JamesIves/github-pages-deploy-action@v4
         with:
